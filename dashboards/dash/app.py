@@ -51,18 +51,19 @@ fig_lift.add_hline(
 fig_lift.update_yaxes(tickformat=".0%")
 fig_lift.update_xaxes(dtick=1)
 
-# (d) Genre: actual hit rate vs. share flagged by the model
-genre_sorted = genre.sort_values("actual_rate", ascending=False)
+# (d) Genre: how often the model's "hit" predictions are correct, by genre
+overall_precision = metrics.loc[metrics["Model"] == "XGBoost", "Precision"].iloc[0]
+genre_sorted = genre.sort_values("precision_in_genre", ascending=False)
 fig_genre = px.bar(
-    genre_sorted, x="genre", y=["actual_rate", "flagged_rate"], barmode="group",
-    title="Actual hit rate vs. share flagged by the model, by genre",
-    labels={"genre": "", "value": "Share of games", "variable": ""},
-    color_discrete_map={"actual_rate": GRAY, "flagged_rate": BLUE},
+    genre_sorted, x="genre", y="precision_in_genre", text_auto=".0%",
+    title="Model precision by genre: when XGBoost predicts a hit, how often is it right?",
+    labels={"genre": "", "precision_in_genre": "Precision (flagged games that were hits)"},
+    color_discrete_sequence=[BLUE],
 )
-fig_genre.for_each_trace(lambda t: t.update(
-    name={"actual_rate": "Actual hit rate", "flagged_rate": "Flagged by model"}[t.name]))
+fig_genre.add_hline(y=overall_precision, line_dash="dash",
+                    annotation_text=f"overall {overall_precision:.0%}", annotation_position="top right")
 fig_genre.update_yaxes(tickformat=".0%")
-fig_genre.update_xaxes(tickangle=-35)   # tilt genre names so they don't overlap
+fig_genre.update_xaxes(tickangle=-35)
 
 # (e) KPI cards for XGBoost
 xgb = metrics[metrics["Model"] == "XGBoost"].iloc[0]   # the XGBoost row
