@@ -68,7 +68,11 @@ DATA 230 (Data Intelligence and Visualization), Fall 2026 · Group 6
 
 ## Dashboards
 
-_Screenshots to add: Tableau, Streamlit, Plotly Dash._
+**Tableau**
+<img width="1990" height="1592" alt="image" src="https://github.com/user-attachments/assets/6b0342e8-d487-4c68-b9db-2dfcd3674a8f" />
+
+_Screenshots to add: Streamlit, Plotly Dash._
+
 
 ## References
 
