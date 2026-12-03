@@ -63,8 +63,14 @@ DATA 230 (Data Intelligence and Visualization), Fall 2026 · Group 6
 | Hit rate, $20.01–40 vs $0.01–5 | 25.2% vs 12.4% |
 | Hit rate, publishers with 5–19 earlier games vs none | 22.3% vs 11.2% |
 | Best genre hit rate (Massively Multiplayer) vs worst (Casual) | 32.4% vs 9.5% |
-| Model performance | _to add_ |
-| Top predictors (SHAP) | _to add_ |
+| Model performance (2022+ test set, 7.9% hits) | XGBoost PR-AUC 0.356 vs 0.079 random (4.5×); ROC-AUC 0.78 |
+| Model comparison (PR-AUC) | XGBoost 0.356, Random Forest 0.346, Logistic Regression 0.293 |
+| Top 10% of XGBoost scores | 35% became hits; holds 44% of all hits |
+| At the 0.58 cut-off | Catches 53% of hits; 27% of flagged games are hits (3.4× base rate) |
+| Top predictors (SHAP) | Supported languages, Genre: Casual (−), Has website, Price |
+| Supported languages effect | 1–3 languages lower the odds; peaks around 14 |
+| Robustness: PR-AUC at 20K / 50K / 100K owners | 0.388 / 0.356 / 0.341 (2.4× / 4.5× / 7.9× chance) |
+| Model blind spot | Free To Play: ~50% flagged vs ~9% actual hits |
 
 
 ## References
