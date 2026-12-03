@@ -22,7 +22,7 @@ DATA 230 (Data Intelligence and Visualization), Fall 2026 · Group 6
 - **Size:** 125,855 games × 39 columns raw (40 after fixing the header); 95,787 games after cleaning.
 - **Snapshot:** newest release with sales data is March 1, 2026.
 - **Download:** the cleaning notebook downloads it automatically with `kagglehub`.
-- **Cleaned files** (too large for GitHub): [Google Drive folder](https://drive.google.com/drive/u/2/folders/1z4WvZC3KNyPUId6esfABMI-pNekhWMl0). Small files such as the data dictionary are in [`data/`](data/).
+- **Cleaned files** (too large for GitHub): [Google Drive folder](https://drive.google.com/drive/folders/1z4WvZC3KNyPUId6esfABMI-pNekhWMl0). Small files such as the data dictionary are in [`data/`](data/).
 
 ## How to reproduce
 
@@ -32,10 +32,11 @@ DATA 230 (Data Intelligence and Visualization), Fall 2026 · Group 6
    2. [`notebooks/02_eda.ipynb`](notebooks/): exploratory analysis on the cleaned data.
    3. [`notebooks/03_eda_gpu_rapids.ipynb`](notebooks/): the same EDA steps on a GPU with RAPIDS cuDF (needs a Colab GPU runtime).
    4. `notebooks/04_modeling.ipynb`: trains the model and saves the predictions and SHAP values the dashboards use.
-3. Run the dashboards (after step 2.4):
+3. Run the dashboards (after step 2.5):
    - Streamlit: `streamlit run dashboards/streamlit/app.py`
    - Plotly Dash: `python dashboards/dash/app.py`
    - Tableau: open `dashboards/tableau/Group6 Steam Interactive Dashboard.twbx` in Tableau.
+4. [`notebooks/03b_gpu_vs_cpu_eda.ipynb`](notebooks/): times each EDA step with pandas (CPU) vs cuDF (GPU) at 1× and 10× data size (needs a Colab GPU runtime). 
 
 ## Repository map
 
