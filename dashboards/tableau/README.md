@@ -10,7 +10,7 @@ The findings also serve as exploratory analysis for a downstream **success class
 
 ---
 
-## ❓ Research Questions
+## Research Questions
 
 | # | Question | Chart Type |
 |---|----------|------------|
@@ -25,7 +25,7 @@ The findings also serve as exploratory analysis for a downstream **success class
 
 ---
 
-## 🚀 How to Open
+## How to Open
 
 1. Install [Tableau Desktop](https://www.tableau.com/products/desktop) or the free [Tableau Public](https://public.tableau.com/) app (version **2026.2** or later recommended).
 2. Clone or download this repository.
@@ -34,7 +34,7 @@ The findings also serve as exploratory analysis for a downstream **success class
 
 ---
 
-## 🗂️ Data
+## Data
 
 The workbook uses three cleaned CSV files, related on `AppID`:
 
@@ -48,7 +48,7 @@ The workbook uses three cleaned CSV files, related on `AppID`:
 
 ---
 
-## ⚠️ Limitations
+## Limitations
 
 - **Owner counts are estimates** reported in ranges, not exact sales figures.
 - Games with several genres are **counted once in each genre**, so genre totals add up to more than the number of games.
