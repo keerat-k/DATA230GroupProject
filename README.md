@@ -31,12 +31,13 @@ DATA 230 (Data Intelligence and Visualization), Fall 2026 · Group 6
    1. [`notebooks/01_cleaning.ipynb`](notebooks/): downloads the raw data, cleans it, and writes the files in `clean_output/`.
    2. [`notebooks/02_eda.ipynb`](notebooks/): exploratory analysis on the cleaned data.
    3. [`notebooks/03_eda_gpu_rapids.ipynb`](notebooks/): the same EDA steps on a GPU with RAPIDS cuDF (needs a Colab GPU runtime).
-   4. `notebooks/04_modeling.ipynb`: trains the model and saves the predictions and SHAP values the dashboards use.
+   4. [`notebooks/03b_gpu_vs_cpu_eda.ipynb`](notebooks/): times each EDA step with pandas (CPU) vs cuDF (GPU) at 1× and 10× data size (needs a Colab GPU runtime).
+   5. [`notebooks/04_modeling.ipynb`](notebooks/): trains the model and saves the predictions and SHAP values the dashboards use.
 3. Run the dashboards (after step 2.5):
    - Streamlit: `streamlit run dashboards/streamlit/app.py`
    - Plotly Dash: `python dashboards/dash/app.py`
-   - Tableau: open `dashboards/tableau/Group6 Steam Interactive Dashboard.twbx` in Tableau.
-4. [`notebooks/03b_gpu_vs_cpu_eda.ipynb`](notebooks/): times each EDA step with pandas (CPU) vs cuDF (GPU) at 1× and 10× data size (needs a Colab GPU runtime). 
+   - Tableau: open `dashboards/tableau/Steam Interactive Dashboard.twbx` in Tableau.
+
 
 ## Repository map
 
